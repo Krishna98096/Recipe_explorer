@@ -7,6 +7,8 @@ A Flutter recipe app using [TheMealDB](https://www.themealdb.com/api.php).
 ## Features
 
 - Browse all meal categories and their recipes.
+- See three featured recipes on the home page and browse Nepali cuisine.
+- Display a custom momo illustration for the Nepali cuisine and recipe cards.
 - Search meals by name.
 - View recipe images, category, area, ingredients, measures, and instructions.
 - Save and remove favorites; they persist on the device.

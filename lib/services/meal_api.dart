@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/category.dart';
 import '../models/meal.dart';
+import 'featured_recipes.dart';
 
 class MealApi {
   static const _base = 'www.themealdb.com';
@@ -20,6 +21,9 @@ class MealApi {
   }
 
   static Future<List<Meal>> byCategory(String category) async {
+    if (category == nepaliCuisineCategory.name) {
+      return nepaliRecipes;
+    }
     final data = await _get('$_prefix/filter.php', query: {'c': category});
     return _mealsFrom(data);
   }

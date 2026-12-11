@@ -23,6 +23,10 @@ class RecipeExplorerApp extends StatelessWidget {
           foregroundColor: AppColors.ink,
           surfaceTintColor: Colors.transparent,
         ),
+        navigationBarTheme: const NavigationBarThemeData(
+          backgroundColor: AppColors.navBar,
+          surfaceTintColor: Colors.transparent,
+        ),
         fontFamily: 'Roboto',
       ),
       home: const RecipeHomePage(),

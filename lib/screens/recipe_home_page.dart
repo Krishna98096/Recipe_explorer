@@ -102,7 +102,12 @@ class _RecipeHomePageState extends State<RecipeHomePage> {
       body: IndexedStack(
         index: _selectedTab,
         children: [
-          HomeScreen(onCategoryTap: _openCategory, onAboutTap: _openAbout),
+          HomeScreen(
+            onCategoryTap: _openCategory,
+            onMealTap: _openMeal,
+            isFavorite: _isFavorite,
+            onAboutTap: _openAbout,
+          ),
           SearchScreen(onMealTap: _openMeal, isFavorite: _isFavorite),
           FavoritesScreen(
             meals: _favorites,

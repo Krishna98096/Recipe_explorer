@@ -29,6 +29,19 @@ class CategoryCard extends StatelessWidget {
                         size: 42,
                       ),
                     )
+                  : category.thumbnail.startsWith('assets/')
+                  ? Image.asset(
+                      category.thumbnail,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const ColoredBox(
+                        color: Color(0xFFE9EDE5),
+                        child: Icon(
+                          Icons.restaurant_menu_rounded,
+                          color: AppColors.green,
+                          size: 42,
+                        ),
+                      ),
+                    )
                   : Image.network(
                       category.thumbnail,
                       fit: BoxFit.cover,
@@ -43,14 +56,18 @@ class CategoryCard extends StatelessWidget {
                     ),
             ),
             Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                category.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: AppColors.ink,
-                  fontWeight: FontWeight.w700,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  category.name,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: AppColors.ink,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),

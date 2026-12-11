@@ -38,6 +38,11 @@ class _MealDetailPageState extends State<MealDetailPage> {
   }
 
   Future<void> _loadDetails() async {
+    if (_meal.ingredients.isNotEmpty && _meal.instructions.trim().isNotEmpty) {
+      setState(() => _isLoading = false);
+      return;
+    }
+
     setState(() {
       _isLoading = true;
       _error = null;
