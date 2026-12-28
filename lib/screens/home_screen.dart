@@ -74,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Recipe Explorer',
+          'Krishna Recipe',
           style: TextStyle(color: AppColors.green, fontWeight: FontWeight.w700),
         ),
         actions: [

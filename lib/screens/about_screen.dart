@@ -25,7 +25,7 @@ class AboutScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               const Text(
-                'Recipe Explorer',
+                'Krishna Recipe',
                 style: TextStyle(
                   color: AppColors.green,
                   fontSize: 18,
