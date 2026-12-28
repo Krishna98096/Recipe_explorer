@@ -9,7 +9,7 @@ class RecipeExplorerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Krishna Recipe',
+      title: 'Recipe Explorer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
