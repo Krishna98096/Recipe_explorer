@@ -6,4 +6,5 @@ abstract final class AppColors {
   static const muted = Color(0xFF777D75);
   static const paper = Color(0xFFD3D3D3);
   static const navBar = Color(0xFFC4C4C4);
+  static const searchBar = Color.fromARGB(255, 211, 9, 9);
 }

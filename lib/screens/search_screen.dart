@@ -35,6 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Future<void> _search([String? value]) async {
     final query = (value ?? _controller.text).trim();
+
     if (query.isEmpty) {
       setState(() {
         _meals = [];
@@ -50,15 +51,19 @@ class _SearchScreenState extends State<SearchScreen> {
       _isLoading = true;
       _error = null;
     });
+
     try {
       final meals = await MealApi.search(query);
+
       if (!mounted) return;
+
       setState(() {
         _meals = meals;
         _isLoading = false;
       });
     } catch (error) {
       if (!mounted) return;
+
       setState(() {
         _isLoading = false;
         _error = error is FormatException
@@ -78,18 +83,41 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: TextField(
               controller: _controller,
+
+              // Color of the text you type
+              style: const TextStyle(
+                color: Colors.red,
+                fontSize: 16,
+              ),
+
+              cursorColor: Colors.red,
+
               textInputAction: TextInputAction.search,
               onSubmitted: _search,
+
               decoration: InputDecoration(
                 hintText: 'Enter a meal name',
-                prefixIcon: const Icon(Icons.search_rounded),
+
+                // Placeholder text color
+                hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
+
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  color: Colors.black,
+                ),
+
                 suffixIcon: IconButton(
                   tooltip: 'Search',
                   onPressed: _isLoading ? null : _search,
-                  icon: const Icon(Icons.arrow_forward_rounded),
+                  icon: const Icon(
+                    Icons.arrow_forward_rounded,
+                    color: Colors.black,
+                  ),
                 ),
+
                 filled: true,
                 fillColor: Colors.white,
+
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
@@ -97,6 +125,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
+
           Expanded(
             child: _isLoading
                 ? const Center(
@@ -125,6 +154,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final meal = _meals[index];
+
                       return MealCard(
                         meal: meal,
                         isFavorite: widget.isFavorite(meal),
