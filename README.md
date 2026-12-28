@@ -1,14 +1,14 @@
-# Recipe Explorer
+# Krishna Recipe
 
 **Good food, one recipe away.**
 
-Recipe Explorer is a Flutter app for discovering meals, reading full recipes and
+Krishna Recipe is a Flutter app for discovering meals, reading full recipes and
 saving your favorites. Recipes come from the free [TheMealDB API](https://www.themealdb.com/api.php),
 plus a bundled Nepali cuisine collection that works without internet.
 
 - **Flutter:** 3.50.1 (stable) · **Dart:** 3.13+
 - **Platform tested:** Android emulator (Pixel 10 Pro XL)
-- **Author:** Krishna Mahato
+- **Author:** Krishna Mahato (ID: 2024891176)
 
 ## Screenshots
 
