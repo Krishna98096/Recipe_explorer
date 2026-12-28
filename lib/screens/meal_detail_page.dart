@@ -213,7 +213,7 @@ class _MealDetailPageState extends State<MealDetailPage> {
                 TextButton.icon(
                   onPressed: _loadDetails,
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Try again'),
+                  label: const Text('Retry'),
                 ),
               ],
             ),

@@ -35,7 +35,7 @@ class LoadErrorView extends StatelessWidget {
             FilledButton.tonalIcon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try again'),
+              label: const Text('Retry'),
             ),
           ],
         ),
